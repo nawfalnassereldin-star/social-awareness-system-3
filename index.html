@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Awareness System | Build Real Social Confidence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #080c13;        /* Deep Navy / Black */
+            --bg-secondary: #111827;    /* Slightly lighter navy for sections */
+            --bg-card: #1f2937;         /* Card backgrounds */
+            --text-main: #f9fafb;       /* White text */
+            --text-muted: #9ca3af;      /* Gray text for subheadings */
+            --accent: #2563eb;          /* Premium Blue Accent */
+            --accent-hover: #1d4ed8;    /* Darker blue for hover */
+            --wa-color: #25D366;        /* WhatsApp Green for conversion */
+            --wa-hover: #16a34a;
+            --error: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 { font-size: 3rem; font-weight: 800; line-height: 1.2; margin-bottom: 1.5rem; }
+        h2 { font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem; color: #fff; }
+        h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
+        p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+        
+        .text-accent { color: var(--accent); }
+        .text-center { text-align: center; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+        }
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid var(--text-muted);
+        }
+        .btn-outline:hover {
+            border-color: white;
+            transform: translateY(-2px);
+        }
+        .btn-wa {
+            background-color: var(--wa-color);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .btn-wa:hover { background-color: var(--wa-hover); transform: translateY(-2px); }
+        .btn-email {
+            background-color: var(--bg-card);
+            color: white;
+            border: 1px solid var(--text-muted);
+            width: 100%;
+        }
+        .btn-email:hover { background-color: #374151; transform: translateY(-2px); border-color: white; }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(8, 12, 19, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { font-weight: 500; font-size: 0.95rem; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--accent); }
+        
+        @media (max-width: 768px) {
+            .nav-links .hide-mobile { display: none; }
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 160px 0 100px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top center, #111827 0%, #080c13 100%);
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        /* --- SECTIONS & GRIDS --- */
+        section { padding: 100px 0; }
+        .bg-alt { background-color: var(--bg-secondary); }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .card {
+            background-color: var(--bg-card);
+            padding: 2.5rem 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(37, 99, 235, 0.2);
+            color: var(--accent);
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* --- LISTS --- */
+        .feature-list { list-style: none; margin-top: 1.5rem; text-align: left; display: inline-block;}
+        .feature-list li { margin-bottom: 1rem; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+        .feature-list.negative li::before { content: "❌"; }
+        .feature-list.positive li::before { content: "✅"; }
+
+        /* --- PRICING --- */
+        .pricing-card {
+            max-width: 500px;
+            margin: 3rem auto 0;
+            text-align: center;
+            border: 2px solid var(--accent);
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+        }
+        .price { font-size: 3rem; font-weight: 800; color: white; margin: 1rem 0; }
+
+        /* --- CONTACT SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+        .contact-info-box {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 12px;
+        }
+        .contact-info-box h3 { margin-bottom: 1.5rem; }
+        .contact-detail { margin-bottom: 1rem; font-size: 1.1rem; }
+        .contact-detail span { font-weight: 600; color: white; }
+
+        /* --- FORM --- */
+        form { display: flex; flex-direction: column; gap: 1.2rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        label { font-weight: 600; font-size: 0.95rem; color: #d1d5db; }
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: #4b5563;
+        }
+        textarea { resize: vertical; min-height: 120px; }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+            font-weight: 600;
+        }
+        .alert.error { background-color: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--error); }
+        .alert.success { background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--success); }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- ANIMATIONS (JS Triggered) --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            .hero-buttons { flex-direction: column; }
+            .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .hero { padding-top: 120px; min-height: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">Social Awareness<span class="text-accent">.</span></div>
+            <div class="nav-links">
+                <a href="#home" class="hide-mobile">Home</a>
+                <a href="#how-it-works" class="hide-mobile">How It Works</a>
+                <a href="#contact" class="hide-mobile">Contact</a>
+                <a href="#contact" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Apply Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container hero-content fade-in">
+            <h1>Stop Overthinking Conversations and Build <span class="text-accent">Real Social Confidence</span> in 14 Days</h1>
+            <p style="font-size: 1.25rem; max-width: 700px; margin: 0 auto 2rem;">A 1-on-1 coaching system for shy guys (ages 16–25) who freeze, overthink, and struggle to respond naturally.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Apply Now</a>
+                <a href="#contact-info" class="btn btn-outline">Contact Now</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="problem" class="bg-alt">
+        <div class="container text-center fade-in">
+            <h2>Sound Familiar?</h2>
+            <p>You know you have more to offer, but your mind goes blank when it matters most.</p>
+            <ul class="feature-list negative">
+                <li>Overthinking conversations before, during, and after they happen</li>
+                <li>Freezing when talking to new people or in groups</li>
+                <li>Awkward texting and not knowing what to reply</li>
+                <li>Social anxiety holding you back from making friends</li>
+                <li>Feeling behind socially compared to guys your age</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="solution">
+        <div class="container text-center fade-in">
+            <h2 class="text-accent">The Social Awareness System</h2>
+            <p>A proven, no-BS framework designed specifically to rewire how you handle social pressure.</p>
+            <ul class="feature-list positive">
+                <li>Stop freezing and know exactly what to say</li>
+                <li>Respond naturally without second-guessing yourself</li>
+                <li>Improve texting and keep conversations flowing</li>
+                <li>Build genuine social awareness and read the room</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="bg-alt">
+        <div class="container fade-in">
+            <h2 class="text-center">How It Works</h2>
+            <p class="text-center">A structured 4-step framework to transform your social life.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <div class="step-num">1</div>
+                    <h3>Diagnosis</h3>
+                    <p>We analyze your specific sticking points, pinpointing exactly why you freeze and overthink in social settings.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">2</div>
+                    <h3>Awareness</h3>
+                    <p>Learn the unspoken rules of socializing. Understand how to read body language, tonality, and social cues.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">3</div>
+                    <h3>Response Building</h3>
+                    <p>Develop a toolkit of natural responses. Never run out of things to say or send awkward texts again.</p>
+                </div>
+                <div class="card">
+                    <div class="step-num">4</div>
+                    <h3>Practice</h3>
+                    <p>Real-world application. We implement what you learn with guided challenges to solidify your new confidence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results">
+        <div class="container text-center fade-in">
+            <h2>What You Will Achieve</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                <div class="card" style="padding: 1.5rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🚀</div>
+                    <h3>More Confidence</h3>
+                </div>
+                <div class="card" style="padding: 1.5rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🗣️</div>
+                    <h3>Better Conversations</h3>
+                </div>
+                <div class="card" style="padding: 1.5rem;">
+                    <div style="font-size: 2.5rem; margin-bottom: 10px;">🧠</div>
+                    <h3>Less Overthinking</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="bg-alt">
+        <div class="container text-center fade-in">
+            <h2>Investment in Yourself</h2>
+            <p>Stop paying the hidden cost of missed opportunities.</p>
+            
+            <div class="card pricing-card">
+                <h3>1-on-1 Coaching Program</h3>
+                <div class="price">$300 – $500</div>
+                <p>Tailored specifically to your unique sticking points and goals.</p>
+                <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Apply Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container fade-in">
+            <div class="text-center">
+                <h2>Take The First Step</h2>
+                <p>Fill out the application below or contact me directly to get started.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Application Form</h3>
+                    
+                    <div id="form-error" class="alert error">Please fill out all required fields.</div>
+                    <div id="form-success" class="alert success">Application submitted successfully! I will be in touch soon.</div>
+
+                    <form id="apply-form">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age * (16-25)</label>
+                            <input type="number" id="age" placeholder="e.g. 19">
+                        </div>
+                        <div class="form-group">
+                            <label for="struggle">Biggest Social Struggle *</label>
+                            <textarea id="struggle" placeholder="Describe what happens when you try to socialize..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-method">Contact (Instagram handle or WhatsApp number) *</label>
+                            <input type="text" id="contact-method" placeholder="@yourhandle or +123456789">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Submit Application</button>
+                    </form>
+                </div>
+
+                <div id="contact-info" class="contact-info-box">
+                    <h3>Direct Contact</h3>
+                    <p style="margin-bottom: 2rem;">Prefer to reach out directly? Send me a message and let's chat about how I can help you.</p>
+                    
+                    <div class="contact-detail">
+                        <span>Coach:</span> Nawfal Nasereldin
+                    </div>
+                    <div class="contact-detail">
+                        <span>WhatsApp / Phone:</span> +961 70 499 882
+                    </div>
+                    <div class="contact-detail" style="margin-bottom: 2rem;">
+                        <span>Email:</span> nawfalnassereldin@gmail.com
+                    </div>
+
+                    <a href="https://wa.me/96170499882?text=Hey%20I%20want%20help%20with%20social%20confidence" target="_blank" class="btn btn-wa">
+                        Message on WhatsApp
+                    </a>
+                    <a href="mailto:nawfalnassereldin@gmail.com" class="btn btn-email">
+                        Send an Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Social Awareness System by Nawfal Nasereldin. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. SMOOTH SCROLLING FOR ALL ANCHOR LINKS
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Offset for sticky navbar
+                        const navHeight = document.querySelector('nav').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 2. SCROLL FADE-IN ANIMATION
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        fadeObserver.unobserve(entry.target); // Run once
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger when 10% visible
+                rootMargin: "0px 0px -50px 0px" 
+            });
+
+            fadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+
+            // 3. FORM VALIDATION & HANDLING
+            const form = document.getElementById('apply-form');
+            const errorBox = document.getElementById('form-error');
+            const successBox = document.getElementById('form-success');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent page reload
+                
+                // Hide previous messages
+                errorBox.style.display = 'none';
+                successBox.style.display = 'none';
+
+                // Get values
+                const name = document.getElementById('name').value.trim();
+                const age = document.getElementById('age').value.trim();
+                const struggle = document.getElementById('struggle').value.trim();
+                const contact = document.getElementById('contact-method').value.trim();
+
+                // Validation
+                if (!name || !age || !struggle || !contact) {
+                    errorBox.style.display = 'block';
+                    // Shake animation effect for error
+                    form.style.transform = 'translateX(-10px)';
+                    setTimeout(() => form.style.transform = 'translateX(10px)', 100);
+                    setTimeout(() => form.style.transform = 'translateX(-10px)', 200);
+                    setTimeout(() => form.style.transform = 'translateX(0)', 300);
+                    return;
+                }
+
+                // If valid, show success and reset form
+                // In a real app, you would send data to a backend here via fetch()
+                successBox.style.display = 'block';
+                form.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successBox.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
